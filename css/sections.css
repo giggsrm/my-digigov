@@ -1,0 +1,765 @@
+.hero {
+  background: var(--color-navy-dark);
+  color: var(--color-surface);
+  min-height: clamp(39rem, 58vw, 47.125rem); /* 754px */
+  padding-block: 0;
+  position: relative;
+}
+
+.hero__background {
+  background-image:
+    linear-gradient(90deg, rgba(6, 27, 54, 0.92) 0%, rgba(8, 36, 72, 0.78) 38%, rgba(8, 36, 72, 0.25) 60%, rgba(8, 36, 72, 0) 76%),
+    url("../assets/images/HERO-bg-design.jpg");
+  /* The photo layer uses `contain` (not `cover`) so the full frame is always visible,
+     never zoomed in or cropped — the navy .hero background-color shows through any
+     letterboxing, which blends seamlessly with the gradient scrim. */
+  background-position: center center, right center;
+  background-repeat: no-repeat, no-repeat;
+  background-size: cover, contain;
+  inset: 0;
+  position: absolute;
+}
+
+/* The SA flag chevron is baked into HERO-bg-design.jpg, so it needs no CSS construction. */
+
+.hero__inner {
+  align-items: center;
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1.3fr) minmax(16rem, 0.7fr);
+  min-height: clamp(39rem, 58vw, 47.125rem); /* 754px */
+  position: relative;
+  z-index: 2;
+}
+
+/* Wide enough to keep "Serve South Africa" on one line at the mockup's 80px h1. */
+.hero__copy {
+  max-width: 47rem;
+  padding-block-start: clamp(0.5rem, 1vw, 2.5rem);
+  padding-block-end: clamp(4rem, 8vw, 7rem);
+}
+
+.hero__title {
+  color: var(--color-surface);
+  margin-bottom: 1.2rem;
+  text-shadow: 0 14px 28px rgba(0, 0, 0, 0.18);
+}
+
+.hero__lead {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  max-width: 39rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.hero__trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 2.2rem;
+}
+
+.hero__trust li {
+  align-items: center;
+  color: rgba(255, 255, 255, 0.82);
+  display: flex;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  gap: 0.7rem;
+  line-height: 1.25;
+}
+
+.hero__trust svg {
+  color: var(--color-green);
+  flex: none;
+  height: 1.85rem;
+  width: 1.85rem;
+}
+
+.hero__trust li span {
+  color: var(--color-green);
+}
+
+.hero__art {
+  justify-self: center;
+  position: relative;
+  z-index: 3;
+}
+
+.hero__phone {
+  display: block;
+  filter: drop-shadow(0 30px 60px rgba(4, 19, 40, 0.45));
+  height: auto;
+  width: clamp(16rem, 21vw, 20.5rem);
+}
+
+/* Vision carries more air below its cards than the other sections (measured 170px). */
+.vision {
+  padding-bottom: clamp(4.25rem, 13.8vw, 10.625rem);
+}
+
+.vision__cards {
+  align-items: center;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 6rem;
+}
+
+.ecosystem-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 19.8rem; /* 317px */
+  padding: 1.45rem;
+  text-align: center;
+}
+
+.ecosystem-card__label {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+
+/* The two outer cards label themselves from the top-left; only the centre card centres its label. */
+.ecosystem-card--side .ecosystem-card__label {
+  text-align: left;
+}
+
+.ecosystem-card__logo {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-height: 4.8rem;
+}
+
+.ecosystem-card__logo img {
+  max-width: 11rem;
+  width: 85%;
+}
+
+/* Reviewer wants the MyDigiGovSA employee-card logo larger than the default. */
+.ecosystem-card__logo img[alt="MyDigiGovSA"] {
+  max-width: 14rem;
+  width: 100%;
+}
+
+.ecosystem-card__role {
+  color: var(--color-navy-dark);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin-top: 1.1rem;
+}
+
+.ecosystem-card__link {
+  align-items: center;
+  color: var(--color-green-dark);
+  display: flex;
+  font-size: 0.68rem;
+  font-weight: 600;
+  gap: 0.35rem;
+  justify-content: center;
+  margin-top: 1.35rem;
+}
+
+.ecosystem-card__link svg {
+  flex: none;
+  height: 0.85rem;
+  width: 0.85rem;
+}
+
+.ecosystem-card--center {
+  background: linear-gradient(180deg, var(--color-navy), var(--color-navy-dark));
+  border-color: rgba(255, 255, 255, 0.1);
+  min-height: 21.5rem; /* 345px */
+  padding: 1.5rem 1.25rem;
+}
+
+.ecosystem-card--center .ecosystem-card__label,
+.ecosystem-card--center h3 {
+  color: var(--color-surface);
+}
+
+.ecosystem-card--center .ecosystem-card__label {
+  margin-bottom: 0.45rem;
+}
+
+.ecosystem-card--center h3 {
+  font-size: 1.05rem;
+  margin-bottom: 1.15rem;
+}
+
+.selector-list {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.selector-list li {
+  align-items: center;
+  background: var(--color-surface);
+  border-radius: 999px;
+  color: var(--color-navy-dark);
+  display: flex;
+  font-size: 0.72rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.58rem 0.85rem;
+  text-align: left;
+}
+
+.selector-list svg {
+  color: var(--color-green);
+  flex: none;
+  height: 0.8rem;
+  width: 0.8rem;
+}
+
+.experience__copy {
+  max-width: 100%;
+  margin-bottom: 2.4rem;
+}
+
+/* Constrained so the heading breaks before "Experience", as it does in the mockup. */
+.experience__copy h2 {
+  max-width: 40rem;
+}
+
+.experience__copy p {
+  max-width: 34rem;
+}
+
+.experience__grid {
+  align-items: stretch;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1.38fr) minmax(16rem, 1fr);
+}
+
+.dashboard-card {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6rem;
+  min-height: 15.625rem; /* 250px */
+  padding: 1.6rem;
+}
+
+/* Disconnected systems, shown as a chain of chips separated by arrows. */
+.system-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.5rem;
+  justify-content: center;
+}
+
+.system-flow li {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.system-flow span {
+  background: #f4f8fb;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  white-space: nowrap;
+}
+
+.system-flow li:not(:last-child)::after {
+  color: var(--color-border-strong);
+  content: "→";
+  font-size: 0.8rem;
+}
+
+.problem-badge {
+  background: #fff0f1;
+  border-radius: 999px;
+  color: #c6383f;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.9rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.problem-badge::before {
+  background: currentColor;
+  border-radius: 999px;
+  content: "";
+  display: inline-block;
+  height: 0.3125rem;
+  margin-right: 0.45rem;
+  vertical-align: middle;
+  width: 0.3125rem;
+}
+
+.stats-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.service-grid {
+  display: grid;
+  gap: 1.375rem; /* 22px */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.credentials {
+  padding-block: var(--section-space) clamp(4.25rem, 12.5vw, 9.625rem); /* 132 / 154 */
+}
+
+.credentials__intro {
+  max-width: 600px;
+  margin-bottom: 4.5rem; /* 72px */
+}
+
+.credentials__intro h2 {
+  color: var(--color-surface);
+}
+
+.process-grid {
+  display: grid;
+  gap: 1.7rem; /* 27px */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.process-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(154, 204, 231, 0.17);
+  border-radius: var(--radius-md);
+  min-height: 13.75rem; /* 220px */
+  overflow: hidden;
+  padding: 1.875rem 1.5rem; /* 30px top, measured */
+  position: relative;
+}
+
+.process-card__number {
+  color: rgba(255, 255, 255, 0.12);
+  font-size: 2.7rem;
+  font-weight: 900;
+  line-height: 1;
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+}
+
+.process-card__icon {
+  align-items: center;
+  background: var(--color-green);
+  border-radius: 1rem;
+  color: var(--color-surface);
+  display: flex;
+  height: 3.625rem; /* 58px */
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  width: 3.625rem;
+  z-index: 1;
+}
+
+.process-card__icon svg {
+  height: 1.5rem;
+  width: 1.5rem;
+}
+
+.process-card h3 {
+  color: var(--color-surface);
+  font-size: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.process-card p {
+  color: rgba(255, 255, 255, 0.68);
+  font-size: var(--font-size-xs);
+  line-height: 1.55;
+}
+
+.journey {
+  padding-bottom: clamp(4.25rem, 12.6vw, 9.6875rem); /* 155px */
+}
+
+.journey__inner {
+  align-items: center;
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.82fr);
+  max-width: 880px;
+}
+
+.journey__copy {
+  max-width: 470px;
+}
+
+/* Constrained so the heading breaks after "with", as the mockup does. */
+.journey__copy h2 {
+  max-width: 22rem;
+}
+
+.journey__device {
+  justify-self: center;
+}
+
+/* The screen is laid out in rem, so zoom scales the whole device (frame and contents)
+   together and, unlike transform, still reserves the right amount of layout space.
+   Reviewer felt the mockup's ~487px width was out of proportion for this section —
+   scaled back down to a size that reads as a supporting device, not the focal point. */
+/* Width sets the phone's proportion (narrowing it makes the screen content wrap taller,
+   which is what threw the aspect off); zoom scales the whole device down uniformly. */
+.device-phone--wallet {
+  width: 19rem; /* 304px — the mockup's phone proportion */
+  zoom: 1.15; /* smaller than the mockup's 1.6, per review */
+}
+
+/* Layered architecture: each row is a stack layer, joined by a downward arrow. */
+/* Reverted to the original live-site layout (per reviewer preference): rounded rows with
+   icon, name, description and a status pill — not the mockup's layered stack with tags. */
+.integration-stack {
+  display: grid;
+  gap: 1.1rem;
+  margin-inline: auto;
+  max-width: 720px;
+}
+
+.integration-row {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-card-soft);
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: auto minmax(9rem, 1fr) minmax(9rem, 1fr) auto;
+  min-height: 3.75rem;
+  padding: 0.58rem 0.9rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.integration-row:hover {
+  border-color: var(--color-green);
+  box-shadow: 0 0 0 3px rgba(57, 184, 111, 0.22), var(--shadow-card-soft);
+}
+
+/* The green row needs a light glow — a green one would be invisible on green. */
+.integration-row--green:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28), var(--shadow-card-soft);
+}
+
+.integration-row__icon {
+  align-items: center;
+  background: var(--color-green-light);
+  border-radius: 999px;
+  color: var(--color-green);
+  display: flex;
+  height: 2.2rem;
+  justify-content: center;
+  width: 2.2rem;
+}
+
+.integration-row__icon svg {
+  height: 1rem;
+  width: 1rem;
+}
+
+.integration-row strong {
+  color: var(--color-navy-dark);
+  font-size: 0.86rem;
+}
+
+.integration-row small {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.integration-row__meta {
+  background: #f4f8fb;
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 0.35rem 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.integration-row--green {
+  background: var(--color-green);
+  border-color: var(--color-green);
+}
+
+.integration-row--green .integration-row__icon {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-surface);
+}
+
+.integration-row--green strong,
+.integration-row--green small,
+.integration-row--green .integration-row__meta {
+  color: var(--color-surface);
+}
+
+.integration-row--green .integration-row__meta {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.value-grid {
+  display: grid;
+  gap: 1.5rem; /* 24px */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.value-card {
+  min-height: 18.125rem; /* 290px */
+}
+
+.value-card ul {
+  display: grid;
+  gap: 0.6rem; /* -> 30px item pitch */
+  margin-top: 1rem;
+}
+
+.value-card li {
+  color: var(--color-text-muted);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500;
+  padding-left: 1.6rem;
+  position: relative;
+}
+
+/* Mockup marks each benefit with an outlined check, not a bullet. */
+.value-card li::before {
+  background-color: var(--color-green);
+  content: "";
+  height: 1rem; /* 16px */
+  left: 0;
+  -webkit-mask: var(--icon-check) center / contain no-repeat;
+  mask: var(--icon-check) center / contain no-repeat;
+  position: absolute;
+  top: 0.2rem;
+  width: 1rem;
+}
+
+.roadmap-grid {
+  display: grid;
+  gap: 1.25rem; /* 20px */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.roadmap-card {
+  align-items: center;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto 1fr;
+  min-height: 6.25rem; /* 100px */
+  padding: 1rem 1.75rem;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.roadmap-card > span {
+  align-items: center;
+  background: var(--color-green);
+  border-radius: 0.85rem;
+  color: var(--color-surface);
+  display: flex;
+  height: 2.8125rem; /* 45px */
+  justify-content: center;
+  width: 2.8125rem;
+}
+
+.roadmap-card svg {
+  height: 1.35rem;
+  width: 1.35rem;
+}
+
+.roadmap-card__label {
+  color: var(--color-text-muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.15rem;
+  text-transform: uppercase;
+}
+
+.roadmap-card h3 {
+  font-size: 0.88rem;
+}
+
+.demo {
+  padding-block: var(--section-space) clamp(4.25rem, 12.5vw, 9.625rem); /* 132 / 154 */
+}
+
+.demo-timeline {
+  max-width: 1045px;
+}
+
+.demo-timeline__steps {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(5, 1fr);
+  margin-top: 2.6rem;
+  position: relative;
+}
+
+.demo-timeline__steps::before {
+  background: var(--color-border-strong);
+  content: "";
+  height: 1px;
+  left: 10%;
+  position: absolute;
+  right: 10%;
+  top: 1.40625rem; /* centre of the 45px step circle */
+}
+
+.demo-timeline__steps li {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem;
+  position: relative;
+  text-align: center;
+}
+
+.demo-timeline__steps span {
+  align-items: center;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  display: flex;
+  font-size: 0.875rem;
+  font-weight: 700;
+  height: 2.8125rem; /* 45px */
+  justify-content: center;
+  width: 2.8125rem;
+  z-index: 1;
+  animation: step-pulse 12s ease-in-out infinite;
+}
+
+/* Steps glow green in sequence, one after another, looping. */
+@keyframes step-pulse {
+  0%, 18%, 100% {
+    background: var(--color-surface);
+    border-color: var(--color-border-strong);
+    color: var(--color-text-muted);
+    box-shadow: none;
+  }
+
+  5%, 13% {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-surface);
+    box-shadow: 0 0 0 6px rgba(57, 184, 111, 0.18), 0 0 20px rgba(57, 184, 111, 0.55);
+  }
+}
+
+.demo-timeline__steps li:nth-child(1) span {
+  animation-delay: 0s;
+}
+
+.demo-timeline__steps li:nth-child(2) span {
+  animation-delay: 2.4s;
+}
+
+.demo-timeline__steps li:nth-child(3) span {
+  animation-delay: 4.8s;
+}
+
+.demo-timeline__steps li:nth-child(4) span {
+  animation-delay: 7.2s;
+}
+
+.demo-timeline__steps li:nth-child(5) span {
+  animation-delay: 9.6s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-timeline__steps span {
+    animation: none;
+  }
+
+  .demo-timeline__steps li.is-current span {
+    background: var(--color-green);
+    border-color: var(--color-green);
+    color: var(--color-surface);
+  }
+}
+
+.demo-timeline__steps strong {
+  color: var(--color-navy-dark);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.demo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  justify-content: center;
+  margin-top: 5.9rem; /* 94px */
+}
+
+.demo-tags span {
+  background: #f4f8fb;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  padding: 0.5rem 1rem; /* -> 34px tall */
+}
+
+.cta {
+  background: var(--color-green);
+  color: var(--color-surface);
+  padding-block: var(--section-space) clamp(4.25rem, 12.8vw, 9.875rem); /* 132 / 158 */
+}
+
+.cta__inner {
+  text-align: center;
+}
+
+/* The CTA heading is deliberately larger than a section h2: 60px, not 48px. */
+.cta h2 {
+  color: var(--color-surface);
+  font-size: clamp(2.25rem, 1rem + 4vw, 3.75rem); /* 60px */
+  line-height: 1.1;
+  margin-bottom: 1.1rem;
+}
+
+.cta .button {
+  min-height: 3.1875rem; /* 51px */
+  padding-inline: 1.6rem;
+}
+
+.cta p {
+  color: rgba(255, 255, 255, 0.82);
+  margin-inline: auto;
+  max-width: 670px;
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  justify-content: center;
+  margin-top: 1.9rem;
+}
